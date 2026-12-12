@@ -1,0 +1,746 @@
+[
+  {
+    "id": "item-001",
+    "legacyNumber": 1,
+    "name": "Длинная шуба из меха енота",
+    "brand": "Снежная Королева",
+    "color": "Тёмно-коричневый",
+    "type": "outerwear",
+    "typeLabel": "Верхняя одежда",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-001.png"
+  },
+  {
+    "id": "item-002",
+    "legacyNumber": 2,
+    "name": "Короткая шуба из меха норки",
+    "brand": "Red Mex",
+    "color": "Бело-серый",
+    "type": "outerwear",
+    "typeLabel": "Верхняя одежда",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-002.png"
+  },
+  {
+    "id": "item-003",
+    "legacyNumber": 4,
+    "name": "Укороченный кожаный бомбер",
+    "brand": "KEKE",
+    "color": "Молочный",
+    "type": "outerwear",
+    "typeLabel": "Верхняя одежда",
+    "seasons": [
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-003.png"
+  },
+  {
+    "id": "item-004",
+    "legacyNumber": 5,
+    "name": "Длинный кожаный плащ",
+    "brand": "Снежная Королева",
+    "color": "Тёмный шоколад",
+    "type": "outerwear",
+    "typeLabel": "Верхняя одежда",
+    "seasons": [
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-004.png"
+  },
+  {
+    "id": "item-005",
+    "legacyNumber": 3,
+    "name": "Оверсайз-жакет с акцентными плечами",
+    "brand": "Post Post Scriptum",
+    "color": "Чёрный",
+    "type": "jackets",
+    "typeLabel": "Жакеты",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-005.png"
+  },
+  {
+    "id": "item-006",
+    "legacyNumber": 51,
+    "name": "Приталенный замшевый жакет",
+    "brand": "LOVE REPUBLIC",
+    "color": "Тёмно-коричневый",
+    "type": "jackets",
+    "typeLabel": "Жакеты",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-006.png"
+  },
+  {
+    "id": "item-007",
+    "legacyNumber": 28,
+    "name": "Оверсайз-футболка с принтом",
+    "brand": "Deus Ex Machina",
+    "color": "Ярко-синий",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [],
+    "image": "assets/wardrobe/item-007.png"
+  },
+  {
+    "id": "item-008",
+    "legacyNumber": 31,
+    "name": "Свитшот на молнии",
+    "brand": "LIMÉ",
+    "color": "Серый",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-008.png"
+  },
+  {
+    "id": "item-009",
+    "legacyNumber": 32,
+    "name": "Шерстяной кардиган на пуговицах",
+    "brand": "LIMÉ",
+    "color": "Шоколадный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-009.png"
+  },
+  {
+    "id": "item-010",
+    "legacyNumber": 33,
+    "name": "Топ без рукавов",
+    "brand": "LIMÉ",
+    "color": "Тёмно-зелёный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [],
+    "image": "assets/wardrobe/item-010.png"
+  },
+  {
+    "id": "item-011",
+    "legacyNumber": 34,
+    "name": "Кашемировая водолазка",
+    "brand": "IDOL",
+    "color": "Светло-мятный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-011.png"
+  },
+  {
+    "id": "item-012",
+    "legacyNumber": 35,
+    "name": "Кардиган из кашемира и шерсти",
+    "brand": "Massimo Dutti",
+    "color": "Молочный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-012.png"
+  },
+  {
+    "id": "item-013",
+    "legacyNumber": 36,
+    "name": "Шерстяной джемпер с воротником",
+    "brand": "Massimo Dutti",
+    "color": "Тёмно-серый",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-013.png"
+  },
+  {
+    "id": "item-014",
+    "legacyNumber": 37,
+    "name": "Объёмный шерстяной джемпер",
+    "brand": "IDOL",
+    "color": "Мятный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-014.png"
+  },
+  {
+    "id": "item-015",
+    "legacyNumber": 39,
+    "name": "Топ с завязками на шее",
+    "brand": "Massimo Dutti",
+    "color": "Чёрный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-015.png"
+  },
+  {
+    "id": "item-016",
+    "legacyNumber": 50,
+    "name": "Лонгслив с завязками и открытой спиной",
+    "brand": "Снежная Королева",
+    "color": "Бордово-красный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-016.png"
+  },
+  {
+    "id": "item-017",
+    "legacyNumber": 52,
+    "name": "Кардиган с шерстью лисы",
+    "brand": "LOVE REPUBLIC",
+    "color": "Молочный",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-017.png"
+  },
+  {
+    "id": "item-018",
+    "legacyNumber": 24,
+    "name": "Прямые джинсы средней посадки",
+    "brand": "LIMÉ",
+    "color": "Тёмно-синий",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-018.png"
+  },
+  {
+    "id": "item-019",
+    "legacyNumber": 25,
+    "name": "Лёгкие шаровары",
+    "brand": "LIMÉ",
+    "color": "Чёрный",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-019.png"
+  },
+  {
+    "id": "item-020",
+    "legacyNumber": 26,
+    "name": "Широкие брюки из технологичной ткани",
+    "brand": "LIMÉ",
+    "color": "Хаки",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [],
+    "image": "assets/wardrobe/item-020.png"
+  },
+  {
+    "id": "item-021",
+    "legacyNumber": 27,
+    "name": "Объёмные брюки-алладины",
+    "brand": "LIMÉ",
+    "color": "Чёрный",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-021.png"
+  },
+  {
+    "id": "item-022",
+    "legacyNumber": 40,
+    "name": "Широкие шерстяные брюки со складками",
+    "brand": "Massimo Dutti",
+    "color": "Графитовый",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-022.png"
+  },
+  {
+    "id": "item-023",
+    "legacyNumber": 13,
+    "name": "Прямая юбка макси",
+    "brand": "GATE31",
+    "color": "Чёрный",
+    "type": "skirts",
+    "typeLabel": "Юбки",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-023.png"
+  },
+  {
+    "id": "item-024",
+    "legacyNumber": 14,
+    "name": "Бельевая юбка с вышивкой",
+    "brand": "LIMÉ",
+    "color": "Молочный",
+    "type": "skirts",
+    "typeLabel": "Юбки",
+    "seasons": [],
+    "image": "assets/wardrobe/item-024.png"
+  },
+  {
+    "id": "item-025",
+    "legacyNumber": 15,
+    "name": "Кружевная юбка миди",
+    "brand": "Без бренда",
+    "color": "Чёрный",
+    "type": "skirts",
+    "typeLabel": "Юбки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-025.png"
+  },
+  {
+    "id": "item-026",
+    "legacyNumber": 16,
+    "name": "Плиссированная юбка миди",
+    "brand": "Massimo Dutti",
+    "color": "Тёмно-синий",
+    "type": "skirts",
+    "typeLabel": "Юбки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-026.png"
+  },
+  {
+    "id": "item-027",
+    "legacyNumber": 17,
+    "name": "Драпированная юбка макси",
+    "brand": "ZARINA",
+    "color": "Кремовый",
+    "type": "skirts",
+    "typeLabel": "Юбки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-027.png"
+  },
+  {
+    "id": "item-028",
+    "legacyNumber": 18,
+    "name": "Юбка-баллон",
+    "brand": "LIMÉ",
+    "color": "Молочный",
+    "type": "skirts",
+    "typeLabel": "Юбки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-028.png"
+  },
+  {
+    "id": "item-029",
+    "legacyNumber": 38,
+    "name": "Платье макси на тонких бретелях",
+    "brand": "LOVE REPUBLIC",
+    "color": "Чёрный",
+    "type": "dresses",
+    "typeLabel": "Платья",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-029.png"
+  },
+  {
+    "id": "item-030",
+    "legacyNumber": 8,
+    "name": "Высокие сапоги с широким голенищем",
+    "brand": "LIMÉ",
+    "color": "Чёрный",
+    "type": "shoes",
+    "typeLabel": "Обувь",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-030.png"
+  },
+  {
+    "id": "item-031",
+    "legacyNumber": 9,
+    "name": "Сапоги-чулки на каблуке",
+    "brand": "EKONIKA",
+    "color": "Чёрный",
+    "type": "shoes",
+    "typeLabel": "Обувь",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-031.png"
+  },
+  {
+    "id": "item-032",
+    "legacyNumber": 10,
+    "name": "Туфли с квадратным мысом",
+    "brand": "LIMÉ",
+    "color": "Чёрный",
+    "type": "shoes",
+    "typeLabel": "Обувь",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-032.png"
+  },
+  {
+    "id": "item-033",
+    "legacyNumber": 11,
+    "name": "Плетёные балетки",
+    "brand": "Massimo Dutti",
+    "color": "Тёмно-коричневый",
+    "type": "shoes",
+    "typeLabel": "Обувь",
+    "seasons": [],
+    "image": "assets/wardrobe/item-033.png"
+  },
+  {
+    "id": "item-034",
+    "legacyNumber": 12,
+    "name": "Кроссовки",
+    "brand": "Adidas",
+    "color": "Синий с белым",
+    "type": "shoes",
+    "typeLabel": "Обувь",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-034.png"
+  },
+  {
+    "id": "item-035",
+    "legacyNumber": 6,
+    "name": "Большой мягкий плетёный шопер",
+    "brand": "Massimo Dutti",
+    "color": "Бордово-коричневый",
+    "type": "bags",
+    "typeLabel": "Сумки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-035.png"
+  },
+  {
+    "id": "item-036",
+    "legacyNumber": 7,
+    "name": "Сумка bowling",
+    "brand": "Massimo Dutti",
+    "color": "Чёрный",
+    "type": "bags",
+    "typeLabel": "Сумки",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-036.png"
+  },
+  {
+    "id": "item-037",
+    "legacyNumber": 19,
+    "name": "Геометричные солнцезащитные очки",
+    "brand": "LIMÉ",
+    "color": "Серебристая оправа, жёлтые линзы",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-037.png"
+  },
+  {
+    "id": "item-038",
+    "legacyNumber": 20,
+    "name": "Солнцезащитные очки в узкой оправе",
+    "brand": "LIMÉ",
+    "color": "Коричневый",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-038.png"
+  },
+  {
+    "id": "item-039",
+    "legacyNumber": 21,
+    "name": "Длинный кашемировый шарф",
+    "brand": "Massimo Dutti",
+    "color": "Ярко-синий",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-039.png"
+  },
+  {
+    "id": "item-040",
+    "legacyNumber": 22,
+    "name": "Ворсистая панама",
+    "brand": "LIMÉ",
+    "color": "Серый",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-040.png"
+  },
+  {
+    "id": "item-041",
+    "legacyNumber": 23,
+    "name": "Вязаная шапка",
+    "brand": "LIMÉ",
+    "color": "Красный",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-041.png"
+  },
+  {
+    "id": "item-042",
+    "legacyNumber": 41,
+    "name": "Узкий кожаный ремень",
+    "brand": "MASCOTTE",
+    "color": "Чёрный, серебристая пряжка",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-042.png"
+  },
+  {
+    "id": "item-043",
+    "legacyNumber": 51,
+    "name": "Длинные кожаные перчатки",
+    "brand": "Снежная Королева",
+    "color": "Жемчужно-серый",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-043.png"
+  },
+  {
+    "id": "item-044",
+    "legacyNumber": 53,
+    "name": "Очки для компьютера",
+    "brand": "EKONIKA",
+    "color": "Чёрная оправа · светлые линзы",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-044.png"
+  },
+  {
+    "id": "item-045",
+    "legacyNumber": 42,
+    "name": "Массивное колье из звеньев",
+    "brand": "MAAG",
+    "color": "Серебристый и золотистый",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-045.png"
+  },
+  {
+    "id": "item-046",
+    "legacyNumber": 43,
+    "name": "Крупные геометричные серьги",
+    "brand": "LIMÉ",
+    "color": "Золотистый",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-046.png"
+  },
+  {
+    "id": "item-047",
+    "legacyNumber": 44,
+    "name": "Длинное колье с кистью",
+    "brand": "ZARINA",
+    "color": "Чёрный",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-047.png"
+  },
+  {
+    "id": "item-048",
+    "legacyNumber": 45,
+    "name": "Скульптурные серьги",
+    "brand": "LIMÉ",
+    "color": "Серебристый",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-048.png"
+  },
+  {
+    "id": "item-049",
+    "legacyNumber": 46,
+    "name": "Плетёное атласное колье",
+    "brand": "ZARINA",
+    "color": "Тёмно-коричневый",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-049.png"
+  },
+  {
+    "id": "item-050",
+    "legacyNumber": 47,
+    "name": "Колье из овальных звеньев",
+    "brand": "Екатерина Толстая",
+    "color": "Серебро с золотистыми деталями",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-050.png"
+  },
+  {
+    "id": "item-051",
+    "legacyNumber": 48,
+    "name": "Подвеска с зелёным камнем",
+    "brand": "LIMÉ",
+    "color": "Тёмно-зелёный камень",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-051.png"
+  },
+  {
+    "id": "item-052",
+    "legacyNumber": 49,
+    "name": "Длинные серьги из колец",
+    "brand": "ЮАР",
+    "color": "Серебристый и золотистый",
+    "type": "jewelry",
+    "typeLabel": "Украшения",
+    "seasons": [],
+    "image": "assets/wardrobe/item-052.png"
+  },
+  {
+    "id": "item-053",
+    "legacyNumber": 54,
+    "name": "Приталенный лонгслив из вискозы и хлопка",
+    "brand": "LIMÉ",
+    "color": "Морской синий",
+    "type": "tops",
+    "typeLabel": "Топы",
+    "seasons": [
+      "winter",
+      "summer",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-053.png"
+  },
+  {
+    "id": "item-054",
+    "legacyNumber": 55,
+    "name": "Джинсы багги с низкой посадкой",
+    "brand": "LIMÉ STUDIO",
+    "color": "Хаки",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [
+      "winter",
+      "autumn"
+    ],
+    "image": "assets/wardrobe/item-054.png"
+  },
+  {
+    "id": "item-055",
+    "legacyNumber": 56,
+    "name": "Прямые брюки из 100% шерсти",
+    "brand": "LIMÉ STUDIO",
+    "color": "Серо-бежевый меланж",
+    "type": "pants",
+    "typeLabel": "Брюки",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-055.png"
+  },
+  {
+    "id": "item-056",
+    "legacyNumber": 57,
+    "name": "Серый шерстяной палантин",
+    "brand": "GATE31",
+    "color": "Серый",
+    "type": "accessories",
+    "typeLabel": "Аксессуары",
+    "seasons": [
+      "winter"
+    ],
+    "image": "assets/wardrobe/item-056.png"
+  }
+]

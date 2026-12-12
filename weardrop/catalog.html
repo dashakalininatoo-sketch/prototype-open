@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Все вещи — Мой гардероб</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+<body>
+  <main class="catalog-page">
+    <nav class="catalog-nav" aria-label="Навигация"><a href="index.html" class="back-link"><span aria-hidden="true">←</span> Главная</a></nav>
+    <header class="catalog-head">
+      <div class="catalog-overline"><span>МОЙ ГАРДЕРОБ</span><span id="result-count" aria-live="polite"></span></div>
+      <h1 id="catalog-title">Все вещи</h1>
+    </header>
+
+    <div class="catalog-controls">
+      <label class="search-wrap"><span class="visually-hidden">Поиск вещей</span><input id="search" type="search" placeholder="Поиск по вещам и брендам" autocomplete="off"></label>
+      <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">Фильтры <span id="filter-count"></span><span aria-hidden="true">↓</span></button>
+    </div>
+
+    <section class="filters" id="filters" aria-label="Фильтры" hidden>
+      <div class="filter-group"><h2>Сезон</h2><div class="season-options" id="season-options"></div></div>
+      <div class="filter-group"><label for="brand-filter">Бренд</label><select id="brand-filter"><option value="">Все бренды</option></select></div>
+      <button id="clear-filters" class="clear-filters" type="button">Сбросить фильтры</button>
+    </section>
+
+    <div class="type-tabs" id="type-tabs" role="tablist" aria-label="Тип вещи"></div>
+    <section class="items" aria-label="Вещи"><div class="item-grid" id="item-grid"></div><p class="empty-state" id="empty-state" hidden>Ничего не найдено. Измените поиск или фильтры.</p></section>
+  </main>
+  <div class="preview-notice" id="preview-notice" role="status" hidden></div>
+  <script src="items-data.js"></script>
+  <script src="catalog.js"></script>
+</body>
+</html>
