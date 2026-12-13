@@ -2,11 +2,12 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101010">
   <title>Все вещи — Мой гардероб</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="ios-sheet.css">
 </head>
 <body>
   <main class="catalog-page">
@@ -18,20 +19,18 @@
 
     <div class="catalog-controls">
       <label class="search-wrap"><span class="visually-hidden">Поиск вещей</span><input id="search" type="search" placeholder="Поиск по вещам и брендам" autocomplete="off"></label>
-      <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters">Фильтры <span id="filter-count"></span><span aria-hidden="true">↓</span></button>
+      <button class="filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="filters-dialog">Фильтры <span id="filter-count"></span><span aria-hidden="true">↓</span></button>
     </div>
-
-    <section class="filters" id="filters" aria-label="Фильтры" hidden>
-      <div class="filter-group"><h2>Сезон</h2><div class="season-options" id="season-options"></div></div>
-      <div class="filter-group"><label for="brand-filter">Бренд</label><select id="brand-filter"><option value="">Все бренды</option></select></div>
-      <button id="clear-filters" class="clear-filters" type="button">Сбросить фильтры</button>
-    </section>
-
     <div class="type-tabs" id="type-tabs" role="tablist" aria-label="Тип вещи"></div>
     <section class="items" aria-label="Вещи"><div class="item-grid" id="item-grid"></div><p class="empty-state" id="empty-state" hidden>Ничего не найдено. Измените поиск или фильтры.</p></section>
   </main>
+  <dialog class="ios-sheet" id="filters-dialog" aria-labelledby="filters-heading"><div class="ios-sheet-panel"><div class="ios-sheet-handle" aria-hidden="true"></div><h2 class="ios-sheet-heading" id="filters-heading">Фильтры</h2><div class="ios-sheet-scroll"><section class="filters" id="filters" aria-label="Фильтры"><div class="filter-group"><h3>Сезон</h3><div class="season-options" id="season-options"></div></div><div class="filter-group"><label for="brand-filter">Бренд</label><select id="brand-filter"><option value="">Все бренды</option></select></div><button id="clear-filters" class="clear-filters" type="button">Сбросить фильтры</button></section></div><button class="ios-sheet-cancel" id="apply-filters" type="button" data-sheet-close>Показать вещи</button></div></dialog>
+  <dialog class="ios-sheet" id="item-actions-dialog" aria-labelledby="item-actions-heading"><div class="ios-sheet-panel"><div class="ios-sheet-handle" aria-hidden="true"></div><h2 class="ios-sheet-heading" id="item-actions-heading">Действия с вещью</h2><div class="ios-sheet-scroll"><button class="ios-sheet-action" type="button" data-action="replace">Заменить</button><button class="ios-sheet-action ios-sheet-action--danger" type="button" data-action="delete">Удалить</button><button class="ios-sheet-action" type="button" data-action="restore" hidden>Восстановить</button><button class="ios-sheet-action ios-sheet-action--danger" type="button" data-action="delete-forever" hidden>Удалить навсегда</button></div><button class="ios-sheet-cancel" type="button" data-sheet-close>Отмена</button></div></dialog>
+  <dialog class="ios-sheet" id="confirm-delete-dialog" aria-labelledby="confirm-delete-heading"><div class="ios-sheet-panel"><div class="ios-sheet-handle" aria-hidden="true"></div><h2 class="ios-sheet-heading" id="confirm-delete-heading">Удалить вещь навсегда?</h2><p class="ios-sheet-description">Восстановить её после удаления не получится.</p><button class="ios-sheet-action ios-sheet-action--danger" id="confirm-delete" type="button">Удалить навсегда</button><button class="ios-sheet-cancel" type="button" data-sheet-close>Отмена</button></div></dialog>
   <div class="preview-notice" id="preview-notice" role="status" hidden></div>
   <script src="items-data.js"></script>
+  <script src="color-swatch.js"></script>
+  <script src="ios-sheet.js"></script>
   <script src="catalog.js"></script>
 </body>
 </html>
