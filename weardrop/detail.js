@@ -18,19 +18,28 @@ menu.addEventListener('close', () => menuToggle.setAttribute('aria-expanded', 'f
 
 function render() {
   if (!item) {
-    content.innerHTML = '<p class="detail-empty">Вещь не найдена. <a href="catalog.html">Вернуться в каталог ↗</a></p>';
+    content.innerHTML = '<p class="detail-empty">Вещь не найдена. <a href="catalog.html">Вернуться в каталог</a></p>';
     menuToggle.hidden = true;
     return;
   }
   const archived = Boolean(item.archived);
   backLink.href = archived ? 'catalog.html?view=archive' : 'catalog.html';
   backLink.querySelector('span').textContent = archived ? 'Архив' : 'Все вещи';
-  menuToggle.hidden = false;
+  menuToggle.hidden = archived;
   document.title = `${item.name} — Мой гардероб`;
   for (const button of menu.querySelectorAll('[data-action]')) {
     button.hidden = archived ? !['restore', 'delete-forever'].includes(button.dataset.action) : !['edit', 'replace-image', 'replace', 'delete'].includes(button.dataset.action);
   }
-  content.innerHTML = `<div class="detail-layout"><div class="detail-media">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}">` : '<span>Фото пока нет</span>'}</div><div class="detail-info"><p class="detail-kicker">${archived ? 'АРХИВ / ' : ''}${esc(item.typeLabel)}</p><h1 class="detail-title">${esc(item.name)}</h1><p class="detail-brand">${esc(item.brand)}</p>${archived ? `<p class="detail-archive-note">Вещь удалена из гардероба. Автоматическое удаление — ${item.expiresAt ? dateLabel(item.expiresAt) : 'через 6 месяцев'}.</p>` : ''}<div class="detail-actions">${archived ? '<button class="detail-primary" type="button" data-action="restore">Восстановить ↗</button>' : '<button class="detail-primary" type="button" data-action="outfit">Составить образ ↗</button>'}<button class="detail-favorite" type="button" data-action="favorite" aria-label="${item.favorite ? 'Убрать из любимых' : 'Отметить как любимое'}" aria-pressed="${Boolean(item.favorite)}">${item.favorite ? '♥' : '♡'}</button></div><div class="detail-section-title">ИНФОРМАЦИЯ О ВЕЩИ</div><dl><div class="detail-property"><dt>Тип</dt><dd>${esc(item.typeLabel)}</dd></div><div class="detail-property"><dt>Цвет</dt><dd><span class="color-swatch" aria-hidden="true" style="background:${colorSwatch(item.color)}"></span>${esc(item.color)}</dd></div><div class="detail-property"><dt>Сезон</dt><dd>${item.seasons.length ? item.seasons.map(season => esc(seasonNames[season] || season)).join(', ') : 'Не указан'}</dd></div></dl></div></div><div class="detail-lower"><section><h2>Образы с вещью</h2><p>Пока нет образов с этой вещью.</p></section><section><h2>Заметка</h2><p>Пока нет заметки.</p></section></div>`;
+  content.innerHTML = `<div class="detail-layout"><div class="detail-media">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}">` : '<span>Фото пока нет</span>'}</div><div class="detail-info"><h1 class="detail-title">${esc(item.name)}</h1><p class="detail-brand">${esc(item.brand)}</p>${archived ? `<p class="detail-archive-note">Вещь удалена из гардероба. Автоматическое удаление — ${item.expiresAt ? dateLabel(item.expiresAt) : 'через 6 месяцев'}.</p>` : ''}<div class="detail-actions">${archived ? '<button class="detail-primary" type="button" data-action="restore">Восстановить</button>' : '<button class="detail-primary" type="button" data-action="outfit">Составить образ</button>'}<button class="detail-favorite" type="button" data-action="favorite" aria-label="${item.favorite ? 'Убрать из любимых' : 'Отметить как любимое'}" aria-pressed="${Boolean(item.favorite)}">${item.favorite ? '♥' : '♡'}</button></div><div class="detail-section-title">ИНФОРМАЦИЯ О ВЕЩИ</div><dl><div class="detail-property"><dt>Тип</dt><dd>${esc(item.typeLabel)}</dd></div><div class="detail-property"><dt>Цвет</dt><dd><span class="color-swatch" aria-hidden="true" style="background:${colorSwatch(item.color)}"></span>${esc(item.color)}</dd></div><div class="detail-property"><dt>Сезон</dt><dd>${item.seasons.length ? item.seasons.map(season => esc(seasonNames[season] || season)).join(', ') : 'Не указан'}</dd></div></dl></div></div><div class="detail-lower"><section><h2>Образы с вещью</h2><p>Пока нет образов с этой вещью.</p></section><section><h2>Заметка</h2><p>Пока нет заметки.</p></section></div>`;
+  if (archived) {
+    content.querySelector('.detail-favorite').remove();
+    const removeButton = document.createElement('button');
+    removeButton.className = 'detail-secondary';
+    removeButton.type = 'button';
+    removeButton.dataset.action = 'delete-forever';
+    removeButton.textContent = 'Удалить навсегда';
+    content.querySelector('.detail-actions').append(removeButton);
+  }
 }
 
 async function postAction(action) {
@@ -60,6 +69,7 @@ menu.addEventListener('click', event => {
 content.addEventListener('click', event => {
   const action = event.target.closest('[data-action]');
   if (!action) return;
+  if (action.dataset.action === 'delete-forever') return iosSheet.open(confirmDialog, action);
   if (['favorite', 'restore'].includes(action.dataset.action)) return postAction(action.dataset.action);
   notice('Конструктор образов — следующий этап разработки.');
 });

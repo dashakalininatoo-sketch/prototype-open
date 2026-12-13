@@ -70,21 +70,11 @@ h1 {
   position: relative;
   z-index: 1;
 }
-.all-photo { position: absolute; right: 7%; top: -5%; width: 39%; height: 110%; object-fit: contain; object-position: center bottom; pointer-events: none; }
-.arrow { font-family: Arial, Helvetica, sans-serif; font-weight: 400; }
-.all-link > .arrow {
-  grid-column: 2;
-  grid-row: 3;
-  font-size: 39px;
-  line-height: .7;
-  position: relative;
-  z-index: 1;
-}
 
 .line-link {
   min-height: 130px;
   display: grid;
-  grid-template-columns: minmax(120px, 21%) 1fr auto;
+  grid-template-columns: minmax(120px, 21%) 1fr;
   align-items: center;
   gap: 20px;
   border-bottom: 1px solid var(--line);
@@ -95,7 +85,6 @@ h1 {
   letter-spacing: -.065em;
   line-height: 1;
 }
-.line-link .arrow { font-size: 29px; line-height: 1; }
 .all-link, .line-link, .wishlist-content a { transition: color .18s ease; }
 .all-link:hover, .line-link:hover, .wishlist-content a:hover { color: var(--muted); }
 a:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
@@ -109,7 +98,7 @@ h2 {
   line-height: .9;
   margin-bottom: 32px;
 }
-.outfits .line-link { grid-template-columns: 1fr auto; min-height: 126px; }
+.outfits .line-link { grid-template-columns: 1fr; min-height: 126px; }
 .outfits .line-link:first-of-type { border-top: 1px solid var(--line); }
 .outfits .line-link strong { font-size: clamp(32px, 4.7vw, 64px); }
 
@@ -133,12 +122,10 @@ h2 {
 }
 .wishlist-content p { color: var(--muted); }
 .wishlist-content a { white-space: nowrap; }
-.wishlist-content a span { margin-left: 18px; }
 
 .archive-entry { margin-top: 108px; border-top: 1px solid var(--line); }
-.archive-link { min-height: 132px; display: grid; grid-template-columns: minmax(120px, 21%) 1fr auto; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); transition: color .18s ease; }
+.archive-link { min-height: 132px; display: grid; grid-template-columns: minmax(120px, 21%) 1fr; align-items: center; gap: 20px; border-bottom: 1px solid var(--line); transition: color .18s ease; }
 .archive-link strong { font-size: clamp(36px, 5.2vw, 72px); font-weight: 400; letter-spacing: -.065em; line-height: 1; }
-.archive-link .arrow { font-size: 29px; line-height: 1; }
 .archive-link:hover { color: var(--muted); }
 
 .preview-notice {
@@ -160,13 +147,10 @@ h2 {
   h1 { font-size: clamp(66px, 17.5vw, 118px); }
   .all-link { min-height: 228px; padding: 17px 0 22px; }
   .all-title { font-size: clamp(56px, 14.5vw, 100px); }
-  .all-photo { right: -9%; top: 5%; width: 52%; height: 95%; }
   .all-detail { max-width: 220px; font-size: 11px; line-height: 1.4; }
-  .all-link > .arrow { font-size: 30px; }
   .index { font-size: 9px; }
-  .line-link { min-height: 90px; grid-template-columns: 52px 1fr auto; gap: 9px; }
+  .line-link { min-height: 90px; grid-template-columns: 52px 1fr; gap: 9px; }
   .line-link strong { font-size: clamp(30px, 8.5vw, 48px); }
-  .line-link .arrow { font-size: 22px; }
   .outfits, .wishlist { margin-top: 74px; }
   h2 { font-size: clamp(54px, 14vw, 85px); margin-bottom: 20px; }
   .outfits .line-link { min-height: 88px; }
@@ -174,9 +158,8 @@ h2 {
   .wishlist { display: block; padding-top: 21px; }
   .wishlist-content { margin-top: 32px; padding-bottom: 18px; align-items: start; font-size: 14px; }
   .archive-entry { margin-top: 74px; }
-  .archive-link { min-height: 96px; grid-template-columns: 52px 1fr auto; gap: 9px; }
+  .archive-link { min-height: 96px; grid-template-columns: 52px 1fr; gap: 9px; }
   .archive-link strong { font-size: clamp(29px, 8vw, 44px); }
-  .archive-link .arrow { font-size: 22px; }
 }
 
 @media (max-width: 390px) {

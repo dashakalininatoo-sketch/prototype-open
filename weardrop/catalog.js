@@ -4,6 +4,7 @@ let actionItemId = null;
 const params = new URLSearchParams(location.search);
 const preset = params.get('season');
 const archiveView = params.get('view') === 'archive';
+document.querySelector('.catalog-page').classList.toggle('catalog-page--archive', archiveView);
 const selectedSeasons = new Set(archiveView ? [] : preset === 'transition' ? ['autumn', 'spring'] : ['summer', 'winter'].includes(preset) ? [preset] : []);
 let selectedType = '';
 let selectedBrand = '';
@@ -12,6 +13,7 @@ let query = '';
 const typeOrder = ['tops', 'dresses', 'pants', 'skirts', 'outerwear', 'jackets', 'shoes', 'bags', 'accessories', 'jewelry'];
 const typeLabels = Object.fromEntries(items.map(item => [item.type, item.typeLabel]));
 const seasonLabels = { spring: 'Весна', summer: 'Лето', autumn: 'Осень', winter: 'Зима' };
+const dateLabel = value => new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric'}).format(new Date(value));
 const elements = {
   title: document.getElementById('catalog-title'), count: document.getElementById('result-count'),
   search: document.getElementById('search'), tabs: document.getElementById('type-tabs'),
@@ -61,21 +63,26 @@ function titleForSeasons() {
 function render() {
   const visible = items.filter(item => {
     if (Boolean(item.archived) !== archiveView) return false;
+    if (archiveView) return true;
     const seasonMatch = !selectedSeasons.size || item.seasons.some(season => selectedSeasons.has(season));
     const text = normalize([item.name,item.brand,item.color,item.legacyNumber].join(' '));
     return seasonMatch && (!selectedType || item.type === selectedType) && (!selectedBrand || item.brand === selectedBrand) && (!query || text.includes(normalize(query)));
   });
+  if (archiveView) visible.sort((a, b) => String(b.archivedAt || '').localeCompare(String(a.archivedAt || '')));
   elements.title.textContent = titleForSeasons();
   document.title = `${elements.title.textContent} — Мой гардероб`;
   elements.count.textContent = `${visible.length} ${visible.length % 10 === 1 && visible.length % 100 !== 11 ? 'вещь' : [2,3,4].includes(visible.length % 10) && ![12,13,14].includes(visible.length % 100) ? 'вещи' : 'вещей'}`;
-  elements.empty.textContent = archiveView && !query && !selectedSeasons.size && !selectedType && !selectedBrand ? 'В архиве пока нет вещей.' : 'Ничего не найдено. Измените поиск или фильтры.';
+  elements.empty.textContent = archiveView ? 'В архиве пока нет вещей.' : 'Ничего не найдено. Измените поиск или фильтры.';
   elements.empty.hidden = visible.length > 0;
-  elements.grid.innerHTML = visible.map(item => `<article class="item-card">
+  elements.grid.classList.toggle('archive-list', archiveView);
+  elements.grid.innerHTML = archiveView ? visible.map(item => `<article class="archive-item">
+    <div class="archive-item-photo">${item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy">` : '<span class="photo-missing">Фото пока нет</span>'}</div>
+    <div class="archive-item-content"><span class="archive-item-brand">${esc(item.brand)}</span><h2 class="archive-item-name">${esc(item.name)}</h2><p class="archive-item-date">${item.expiresAt ? `Удалится ${dateLabel(item.expiresAt)}` : 'Удалится через 6 месяцев'}</p><div class="archive-item-actions"><button type="button" data-action="restore" data-id="${esc(item.id)}">Восстановить</button><button type="button" data-action="delete-forever" data-id="${esc(item.id)}">Удалить навсегда</button></div></div>
+  </article>`).join('') : visible.map(item => `<article class="item-card">
     <div class="item-visual"><a class="item-open" href="detail.html?id=${encodeURIComponent(item.id)}${archiveView ? '&view=archive' : ''}" aria-label="Открыть вещь: ${esc(item.name)}">${item.image ? `<img src="${esc(item.image)}" alt="" loading="lazy">` : `<span class="photo-missing">Фото пока нет</span>`}</a><button type="button" class="item-favorite" aria-label="${item.favorite ? 'Убрать из любимых' : 'Отметить как любимое'}: ${esc(item.name)}" aria-pressed="${Boolean(item.favorite)}" data-action="favorite" data-id="${esc(item.id)}">${item.favorite ? '♥' : '♡'}</button></div>
     <div class="item-body"><span class="item-brand">${esc(item.brand)}</span><a class="item-name" href="detail.html?id=${encodeURIComponent(item.id)}${archiveView ? '&view=archive' : ''}">${esc(item.name)}</a><span class="item-color"><span class="color-swatch" aria-hidden="true" style="background:${colorSwatch(item.color)}"></span>${esc(item.color)}</span><button type="button" class="item-more" data-id="${esc(item.id)}" aria-label="Действия с вещью: ${esc(item.name)}" aria-expanded="false">⋮</button></div>
   </article>`).join('');
-  renderTabs();
-  renderFilters();
+  if (!archiveView) { renderTabs(); renderFilters(); }
 }
 
 elements.search.addEventListener('input', event => { query = event.target.value; render(); });
@@ -99,6 +106,11 @@ elements.grid.addEventListener('click', event => {
   }
   const action = event.target.closest('[data-action]');
   if (!action) return;
+  if (archiveView) {
+    actionItemId = action.dataset.id;
+    if (action.dataset.action === 'restore') return changeArchive('restore');
+    if (action.dataset.action === 'delete-forever') return iosSheet.open(elements.confirmDialog, action);
+  }
   if (action.dataset.action === 'favorite') toggleFavorite(action.dataset.id);
 });
 elements.actionsDialog.addEventListener('click', event => {
